@@ -1,0 +1,32 @@
+{
+  "name": "garage-assistant",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.6.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm -C apps/web dev",
+    "build": "pnpm -C apps/web build",
+    "start": "pnpm -C apps/web start",
+    "lint": "eslint .",
+    "typecheck": "tsc -b",
+    "db:start": "cd packages/db && supabase start",
+    "db:stop": "cd packages/db && supabase stop",
+    "db:reset": "cd packages/db && supabase db reset --db-url \"postgresql://postgres:postgres@localhost:54322/postgres\"",
+    "db:migrate": "cd packages/db && supabase migration up",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "@types/node": "^24.3.0",
+    "eslint": "^9.6.0",
+    "pg": "^8.16.3",
+    "prettier": "^3.3.3",
+    "supabase": "^2.39.2",
+    "typescript": "^5.5.4",
+    "vitest": "^1.6.0"
+  }
+}
